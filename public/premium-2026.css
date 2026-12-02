@@ -281,3 +281,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   .studio-sidebar{overscroll-behavior-x:contain;scroll-snap-type:x proximity}
 }
 
+
+/* Studio Niko Cinematic System v2 — native CSS */
+:root{--sn-bg:#07131c;--sn-panel:#10232e;--sn-line:#345261;--sn-text:#f2f7f7;--sn-muted:#adbec7;--sn-accent:#80e4d9;--sn-gold:#e9bf7b;--sn-radius:16px}
+:root{--navy:var(--sn-bg);--navy2:var(--sn-panel);--ui-focus:#246d69}.hero{background:radial-gradient(circle at 85% 100%,#2b5b633d,transparent 45%),linear-gradient(125deg,#07131c,#173543)}.hero h1 .heading-highlight{color:#e9bf7b}.hero-intro{color:#d8e6e9}.header-cta{background:linear-gradient(125deg,#173543,#07131c)}.header-cta:hover{background:#345261}.header,.studio-header{-webkit-backdrop-filter:none;backdrop-filter:none}.hero-grain{opacity:0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button:focus-visible{transition:none}}
