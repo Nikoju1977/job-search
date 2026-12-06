@@ -62,7 +62,8 @@ test('Background scan uses an idempotent job index and does not send application
  assert.match(schema,/url text primary key/);
  assert.doesNotMatch(schema,/cv_text|cv_ciphertext/);
 });
-test('The cron is on an all-plans-compatible daily cadence',()=>{
+test('The production configuration does not run background scans automatically',()=>{
  const v=JSON.parse(fs.readFileSync(path.join(__dirname,'../vercel.json'),'utf8'));
- assert.deepEqual(v.crons,[{path:'/api/engine-cron',schedule:'0 6 * * *'}]);
+ assert.equal(v.crons?.length??0,0);
+ assert.equal(v.functions['api/engine-cron.js']?.maxDuration,30,'Keep the bounded manual route');
 });

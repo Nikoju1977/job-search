@@ -40,7 +40,7 @@ Aucun CV fictif, aucune annonce fictive, aucun candidat fictif et aucun e-mail d
 5. Dans Resend, vérifier le domaine d'envoi, SPF et DKIM et les limitations du compte. Tester l'envoi d'un lien sur **son propre compte de test**.
 6. Ouvrir le Studio, demander un lien de connexion, vérifier la session HttpOnly et activer facultativement la sauvegarde chiffrée du CV.
 7. Activer volontairement l'agent, enregistrer les critères et demander une prévisualisation. Pour les alertes, cocher les **deux cases distinctes** (veille + e-mail) et enregistrer.
-8. Laisser la tâche Vercel `/api/engine-cron` s'exécuter au prochain créneau. Le planificateur vérifie `CRON_SECRET` et doit être lancé uniquement par Vercel. Il indexe des offres publiques puis classe les profils opt-in. Le service envoie un digest uniquement pour de **nouvelles** recommandations, jamais les données du CV, les informations RQTH ni les messages de recruteurs.
+8. Aucun scan n’est programmé. Lancer `/api/engine-cron` uniquement de façon manuelle et autorisée si nécessaire ; le service vérifie `CRON_SECRET` avant tout accès à la base. Il indexe des offres publiques puis classe les profils opt-in. Le service envoie un digest uniquement pour de **nouvelles** recommandations, jamais les données du CV, les informations RQTH ni les messages de recruteurs.
 
 L'application est conçue pour **refuser par défaut** toutes les fonctions nécessitant des services non configurés.
 

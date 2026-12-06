@@ -17,7 +17,7 @@ flowchart TD
  Search --> Tracking[Candidate-controlled tracking]
  Semantic --> Tracking
  Consent[Opt-in candidate account] --> Backend[Configured Node and PostgreSQL]
- Backend --> Cron[Daily recommendation job]
+ Backend --> Cron[Authorized manual recommendation job]
  Cron --> Tracking
  Tracking --> Review[Explicit application review]
 ```
@@ -28,11 +28,11 @@ flowchart TD
 | [public/niko-neuromatch-worker.js](public/niko-neuromatch-worker.js) | Transformers.js, extraction de vecteurs via MiniLM quantifié |
 | [lib/niko-runner.js](lib/niko-runner.js) | Veille serveur pour candidats opt-in, sous configuration |
 | [lib/niko-db.js](lib/niko-db.js) | Connexion PostgreSQL/Neon |
-| [vercel.json](vercel.json) | Déclaration de la tâche planifiée |
+| [vercel.json](vercel.json) | Configuration serveur sans tâche planifiée |
 
 Le code contient un véritable appel de pipeline `feature-extraction` dans le Worker, distinct du score explicable classique. Ce n'est pas une preuve de chargement effectif du modèle sur chaque appareil. Les sources intégrées peuvent être indisponibles ; leur couverture et leurs conditions d'accès ne sont pas revérifiées ici.
 
-**Version technique :** le manifeste npm exige Node.js 24.x. Le moteur autonome serveur dépend de la configuration réelle de la base, du chiffrement et des services concernés ; la déclaration Cron ne prouve pas son exécution.
+**Version technique :** le manifeste npm exige Node.js 24.x. Le moteur autonome serveur dépend de la configuration réelle de la base, du chiffrement et des services concernés ; aucune tâche quotidienne n’est déclarée dans cette version.
 
 ## Mode 0 € sans aucune clé
 
@@ -52,7 +52,7 @@ Le service **La Bonne Boîte** est accessible par lien officiel pour consulter m
 - Radar de recherche et rapprochement des offres par cinq axes explicables, accessible sans compte dans le navigateur.
 - Comptes candidats natifs par lien e-mail à usage unique, sessions HTTP-only, CV/lettres chiffrés (lorsque Neon, Resend et les variables serveur sont configurés).
 - Agent personnel opt-in, seuil de score, filtres télétravail et inclusion, bouton arrêter, historique des recommandations et aperçu immédiat.
-- Vercel Cron quotidien : indexation des sources d'offres autorisées et veille personnalisée des candidats opt-in, même lorsque leur navigateur est fermé.
+- Aucun scan programmé sur Vercel. Un opérateur autorisé peut lancer manuellement l’indexation des sources d’offres et la veille des candidats opt-in.
 - L'agent ne peut pas envoyer de candidatures ou répondre à un recruteur tout seul : les envois restent soumises aux autorisations et contrôles explicites du candidat. Les réponses Gmail de la version navigateur ne sont pas surveillées par le serveur.
 
 **Mise en service :** lire [docs/MISE_EN_SERVICE_V2.md](docs/MISE_EN_SERVICE_V2.md). Les migrations sont [database/niko-autonomy.sql](database/niko-autonomy.sql) puis [database/niko-engine-v4.sql](database/niko-engine-v4.sql). Sans DATABASE_URL, chiffrement, domaine expéditeur et authentification correctement configurés, les fonctions d'autonomie côté serveur restent volontairement inactives.

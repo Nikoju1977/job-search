@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 jobs:
   quality:
     runs-on: ubuntu-latest
@@ -33,13 +34,14 @@ jobs:
       - name: Parcours utilisateur Chromium (radar, suivi, Studio)
         timeout-minutes: 4
         run: node tests/browser-smoke.js
-      - name: Contrôler le site public réel (GET uniquement, aucune donnée candidat)
+      - name: Contrôler le site public réel (sur demande uniquement)
+        if: github.event_name == 'workflow_dispatch'
         run: node tests/production-audit.js
         env:
           NIKO_JOB_AUDIT_REPORT: ${{ runner.temp }}/niko-emploi-http-audit.json
           NIKO_JOB_AUDIT_STRICT: '0'
       - name: Archiver les preuves HTTP de la production
-        if: always()
+        if: always() && github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: niko-emploi-production-http
