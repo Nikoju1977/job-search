@@ -17,7 +17,7 @@ Le modèle reste une **aide à la décision, pas une décision de recrutement**.
 Dans le Studio, l'utilisateur peut activer la surveillance **tant que l'onglet est ouvert et visible**. Une recherche d'offres réelles est relancée approximativement toutes les 15 minutes. Rien n'est envoyé aux recruteurs par ce contrôle. Les URL déjà vues sont conservées uniquement dans la session du navigateur. Le CV reste dans le navigateur.
 
 ### Surveillance publique serveur
-La fonction \`api/engine-cron.js\` est planifiée chaque jour à 06:00 UTC sur Vercel. Sans \`DATABASE_URL\`, elle renvoie \`paused\` et ne scanne rien. Avec la base et \`CRON_SECRET\`, elle :
+La fonction \`api/engine-cron.js\` reste disponible pour une invocation manuelle autorisée et n’est plus planifiée sur Vercel. Sans \`DATABASE_URL\`, elle renvoie \`paused\` et ne scanne rien. Avec la base et \`CRON_SECRET\`, elle :
 1. Recherche les offres réelles des sources disponibles.
 2. Valide et déduplique les résultats.
 3. Insère ou met à jour les annonces dans PostgreSQL/Neon par URL unique.
@@ -28,8 +28,8 @@ Les annonces publiques ne comportent pas le CV ni l'identité des candidats. **C
 ### Activer le catalogue serveur
 1. Créer une base PostgreSQL/Neon et y exécuter \`database/niko-autonomy.sql\`.
 2. Renseigner dans Vercel \`DATABASE_URL\` (chaîne de connexion à une base prévue pour ce service) et \`CRON_SECRET\` (au moins 16 caractères aléatoires). Ne jamais mettre les secrets dans GitHub ou dans un chat.
-3. Redéployer la production. Un cron quotidien est compatible avec les restrictions des plans Hobby ; les cadences plus fréquentes dépendent du plan Vercel.
-4. Vérifier la rubrique Vercel Cron Jobs, les exécutions et les lignes des tables \`niko_scan_runs\` et \`niko_public_jobs\`.
+3. Ne pas configurer de planificateur. L’activation manuelle de la route nécessite un opérateur autorisé.
+4. Après un lancement manuel, vérifier les exécutions et les lignes des tables \`niko_scan_runs\` et \`niko_public_jobs\`.
 5. Faire vérifier les sources, limites de fréquence, droit de réutilisation des contenus et la politique de conservation.
 
 ### Étapes supplémentaires indispensables à une autonomie candidats 24 h/24

@@ -86,11 +86,5 @@
         }
       ]
     }
-  ],
-  "crons": [
-    {
-      "path": "/api/engine-cron",
-      "schedule": "0 6 * * *"
-    }
   ]
 }
